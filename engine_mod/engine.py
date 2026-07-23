@@ -4,20 +4,20 @@ import pandas as pd
 import itertools
 #READS ALL THE HEADERS TABLE
 global path_save
-path_save = settings.config()
+path_save,excel_dirs = settings.config()
 class Engine:
 
     @staticmethod
-    def get_sheets_from_file(fp)->list:
+    def get_sheets_from_file()->list:
         #GETS DATA from file 
-        excel_file = pd.ExcelFile(path_or_buffer=fp)
+        excel_file = pd.ExcelFile(path_or_buffer=excel_dirs[0])
         return excel_file.sheet_names
 
     @staticmethod
-    def get_columns_per_sheets(listof: list[int | str], fp:str)->list[dict]:
+    def get_columns_per_sheets(listof: list[int | str])->list[dict]:
         sheet_table_columns:list[dict] = []
         for (_, name) in enumerate(listof):
-            data_frame = pd.read_excel(io=fp, sheet_name=name)
+            data_frame = pd.read_excel(io=excel_dirs[0], sheet_name=name)
             sheet_table_columns.append(
                 {
                     name:data_frame.columns.to_list()
@@ -49,5 +49,6 @@ class Engine:
                 df = pd.DataFrame(columns=columns)
                 df.to_excel(excel_writer=writer, sheet_name="Sheet1",header=True,startcol=-1,startrow=0)
                 return True
-        except Exception:
+        except Exception as ex:
+            print("FAILED: ", str(ex))
             return False
