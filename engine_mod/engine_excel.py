@@ -1,13 +1,13 @@
 # DEFINE ENGINE
-from config import settings
+from auxiliar_mod.aux import Aux
 import pandas as pd
 import itertools
 
 # READS ALL THE HEADERS TABLE
 global path_save
-path_save, excel_dirs = settings.config()
+path_save, excel_dirs = Aux.setup_setting_excel(Aux.read_settings())
 
-class Engine:
+class Engine_Excel:
     
     @staticmethod
     def get_sheets_from_file() -> list:

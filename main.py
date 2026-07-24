@@ -1,4 +1,4 @@
-from engine_mod.engine import Engine
+from engine_mod.engine_excel import Engine_Excel as Engine
 
 def main():
     sheets = Engine.get_sheets_from_file()
