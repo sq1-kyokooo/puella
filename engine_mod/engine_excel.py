@@ -4,16 +4,16 @@ import pandas as pd
 import itertools
 
 # READS ALL THE HEADERS TABLE
-global path_save
-path_save, excel_dirs = Aux.setup_setting_excel(Aux.read_settings())
+global files
+files= Aux.setup_setting_excel(Aux.read_settings())
 
 class Engine_Excel:
-    
+    #path_save, excel_dir, pdf
     @staticmethod
     def get_sheets_from_file() -> list:
         # GETS DATA from file into RAM using ultra-fast calamine engine
         global excel_file 
-        excel_file = pd.ExcelFile(path_or_buffer=excel_dirs[0], engine='calamine')
+        excel_file = pd.ExcelFile(path_or_buffer=files[1], engine='calamine')
        
         return excel_file.sheet_names
 
@@ -49,7 +49,7 @@ class Engine_Excel:
     @staticmethod
     def prewrite_file(columns) -> bool:
         try:
-            with pd.ExcelWriter(path=path_save, engine='openpyxl', mode='w') as writer:
+            with pd.ExcelWriter(path=files[0], engine='openpyxl', mode='w') as writer:
                 df = pd.DataFrame(columns=columns)
                 df.to_excel(excel_writer=writer, sheet_name="Sheet1", header=True, index=False)
             return True
@@ -75,7 +75,7 @@ class Engine_Excel:
     @staticmethod
     def write_into_prewritten(df: pd.DataFrame) -> bool:
         try:
-            with pd.ExcelWriter(path=path_save, engine='openpyxl', mode='w') as writer:
+            with pd.ExcelWriter(path=files[0], engine='openpyxl', mode='w') as writer:
                 df.to_excel(excel_writer=writer, sheet_name="Sheet1", header=True, index=False)
             return True
         except Exception as ex:

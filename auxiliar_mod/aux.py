@@ -4,34 +4,37 @@
 
 import filetype
 import pypdf
-
+from filetype.types import (archive, document)
 #errors for reading
 from pypdf import errors
 from config.settings import config
 class Aux:
-    ACCEPTABLE_FORMATS = [("xlsx","zip")]
     @staticmethod
-    def read_settings()->bool | tuple:
+    def read_settings()-> bool | list:
         data = config()
         if data:
             return data
         else:
             return False
     @staticmethod
-    def setup_setting_excel(path_files:tuple)->tuple:
+    def setup_setting_excel(path_files:list)->list:
         if not isinstance(Aux.read_settings(), bool):
-            return path_files[0], path_files[-1]
+            return path_files
         else:
             return Aux.read_settings()
-    @staticmethod               #xlsx, pdf
-    def validate_file_signature(path_files:tuple)->bool:
-        fkind = filetype.guess(path_files[0])
-        skind = filetype.guess(path_files[-1])
+    @staticmethod               #xlsx[1], pdf[2]
+    def validate_file_signature(list:list[str])->bool:
+        print(list[1])
+        print(list[2])
+        fkind = filetype.guess(list[1])
+        skind = filetype.guess(list[2])
         if not fkind or not skind:
-            return False   
-        if (fkind.extension.lower() in Aux.ACCEPTABLE_FORMATS[0] and
-            skind.extension.lower() in Aux.ACCEPTABLE_FORMATS[0]):
+            print("error in function validate_file_signature(): maybe format no valid?")
+            return False 
+        print("validating formats of files....")  
+        if (isinstance(fkind, document.Xlsx))and(isinstance(skind, archive.Pdf)):
             return True
+        print("error in function validate_file_signature(): maybe files not given?")
         return False
 
     @staticmethod #PDF only
@@ -53,12 +56,13 @@ class Aux:
                 print(f"pdf successfully readed!, total pages found: {total_pages_found}")
                 return  True
         except errors.EmptyFileError as empty:
-            print(str(empty))
+            print(str(empty) + "error in validate_inner_pdf_data()")
             return False
         except errors.PdfReadError as read:
-            print(str(read))
+            print(str(read)  + "error in validate_inner_pdf_data()")
             return False
         except Exception as generic:
-            print(str(generic))
+            print(str(generic) + "error in validate_inner_pdf_data()")
             return False
+        print("Error in validate_inner_pdf_data(): While trying to read, maybe file path not given?")
         return False

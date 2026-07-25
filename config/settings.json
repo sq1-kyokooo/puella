@@ -1,4 +1,5 @@
 {
     "save":"tests/TEST_OVERWRITE.xlsx",
-    "excel_files":["tests/Superstore_Sales_Dataset.xlsx"]
+    "excel_files":"tests/Superstore_Sales_Dataset.xlsx",
+    "pdf_file":"/home/miku/programs/puella/tests/embedded-images-tables.pdf"
 }
