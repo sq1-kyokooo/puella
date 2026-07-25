@@ -1,2 +1,5 @@
 pandas
+filetype
+pdfplumber
+pypdf
 openpyxl

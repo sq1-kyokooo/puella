@@ -73,6 +73,15 @@ class Engine_Excel:
         return master_dataframe
 
     @staticmethod
+    def write_into_prewritten_for_pdf(df: pd.DataFrame) -> bool:
+        try:
+            with pd.ExcelWriter(path=files[0], engine='openpyxl', mode='a', if_sheet_exists='new') as writer:
+                df.to_excel(excel_writer=writer, sheet_name="Sheet1", header=True, index=False)
+            return True
+        except Exception as ex:
+            print("FAILED write_into_prewritten(): ", str(ex))
+            return False
+    @staticmethod
     def write_into_prewritten(df: pd.DataFrame) -> bool:
         try:
             with pd.ExcelWriter(path=files[0], engine='openpyxl', mode='w') as writer:
